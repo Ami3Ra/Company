@@ -1,3 +1,8 @@
+using Company.BLL.Repositories;
+using Company.DAL.Data.Contexts;
+using Company.DAL.Models;
+using Microsoft.EntityFrameworkCore;
+
 namespace Company.PL
 {
     public class Program
@@ -8,6 +13,13 @@ namespace Company.PL
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddScoped<DepartmentRepository>();  // Allow DI For DepartmentRepository
+
+            builder.Services.AddDbContext<CompanyDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnections"));
+            }); // Allow DI For CompanyDbContext
 
             var app = builder.Build();
 
