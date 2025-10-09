@@ -1,3 +1,4 @@
+using Company.BLL.Interfaces;
 using Company.BLL.Repositories;
 using Company.DAL.Data.Contexts;
 using Company.DAL.Models;
@@ -14,7 +15,7 @@ namespace Company.PL
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            builder.Services.AddScoped<DepartmentRepository>();  // Allow DI For DepartmentRepository
+            builder.Services.AddScoped<IDepartmentRepository,DepartmentRepository>();  // Allow DI For DepartmentRepository
 
             builder.Services.AddDbContext<CompanyDbContext>(options =>
             {
